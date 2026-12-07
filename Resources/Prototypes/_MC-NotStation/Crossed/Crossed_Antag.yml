@@ -1,0 +1,51 @@
+- type: antag
+  id: InitialCrossed
+  name: roles-antag-initial-crossed-name
+  antagonist: true
+  setPreference: true
+  objective: roles-antag-initial-crossed-objective
+
+- type: antagSpecifier
+  id: InitialCrossedSpecifier
+  prefRoles: [ InitialCrossed ]
+  lateJoinAdditional: true
+  mindRoles:
+  - MindRoleInitialCrossed
+  components:
+  - type: InitialCrossed
+  startingGear: InitialCrossedGear
+  briefing:
+    text: crossed-patient-zero-greeting
+    color: "#8a0303"
+    sound: /Audio/_MC-NotStation/Antag/crossedsound.ogg
+
+- type: entity
+  parent: [ BaseGameRule, BaseRoundstartAntagRule ]
+  id: CrossedInfectionRule
+  components:
+  - type: GameRule
+    minPlayers: 1 # Для теста на локалке, потом вернёте 5
+  - type: AntagSelection
+    antags:
+    - !type:FixedAntagCount
+      proto: InitialCrossedSpecifier
+      count: 1
+
+- type: entity
+  parent: BaseMindRoleAntag
+  id: MindRoleInitialCrossed
+  name: Нулевой пациент Крестоносцев
+  components:
+  - type: MindRole
+    antagPrototype: InitialCrossed
+    exclusiveAntag: true
+- type: gamePreset
+  id: CrossedTestPreset
+  alias:
+    - crossed
+    - крестоносцы
+  name: Крестоносцы (Тест)
+  description: Тестовый режим с Нулевым пациентом вируса Крестоносцев.
+  showInVote: true
+  rules:
+    - CrossedInfectionRule

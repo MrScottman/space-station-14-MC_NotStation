@@ -97,10 +97,10 @@
     - id: FoodMeatHuman
       amount: 5
   - type: Hunger
-    baseDecayRate: 0.12
+    baseDecayRate: 0.075
     starvationDamage:
       types:
-        Cold: 0.5
+        Cold: 0.25
         Bloodloss: 0.5
 
 - type: entity

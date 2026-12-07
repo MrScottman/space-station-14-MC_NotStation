@@ -19,3 +19,57 @@
     shoes: MadnessShoesclassic
     eyes: Madnessglassessoldatvisor
     outerClothing: MadnessOuterClothingTightVest
+
+- type: startingGear
+  id: InitialCrossedGear
+  equipment:
+    pocket1: MadnessSyringeCrossedBlood
+    pocket2: MadnessSyringeCrossedBlood
+
+- type: startingGear
+  id: MadnessSpetsnazGear
+  equipment:
+    jumpsuit: Madnessjumpsuitspetsnaz
+    back: MadnessClothingBackpackSpetsnaz
+    eyes: Madnessglassessoldatvisor
+    outerClothing: MadnessOuterClothingSpetsnazVest
+    shoes: MadnessShoesWarboots
+    head: MadnessClothingHeadHelmetSpetsnaz
+    pocket1: MadnessClothingHandsGlovesSpetsnaz
+  inhand:
+    - MadnessWeaponSubMachineGunM19SD
+  storage:
+    back:
+      - MadnessMagazinesSMGCaselessRifle
+      - MadnessMagazinesSMGCaselessRifle
+      - MadnessMagazinesSMGCaselessRifle
+      - MadnessMagazinesSMGCaselessRifle
+      - MadnessMagazinesSMGCaselessRifle
+      - MadnessMagazinesSMGCaselessRifle
+      - Zipties
+      - Zipties
+      - MedkitCombatFilled
+
+- type: startingGear
+  id: MadnessKillTeamGear
+  equipment:
+    jumpsuit: MadnessjumpsuitKillteam
+    outerClothing: MadnessOuterClothingKillTeamVest
+    head: MadnessClothingHeadHelmetKillTeam
+    shoes: MadnessShoesWarbootsKillTeam
+    back: MadnessClothingBackpackKillTeam
+    belt: MadnessWeaponMeleeBayonetSwordKillTeam
+    eyes: Madnessglassessoldatvisor
+    pocket1: MadnessClothingHandsGlovesKillTeam
+  inhand:
+    - MadnessWeaponLMGMG420
+  storage:
+    back:
+      - MadnessMagazineMG420
+      - MadnessMagazineMG420
+      - MadnessMagazineMG420
+      - MadnessMagazineMG420
+      - MedkitCombatFilled
+      - MedkitCombatFilled
+      - Zipties
+      - Zipties

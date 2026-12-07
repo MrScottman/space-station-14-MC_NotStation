@@ -1,0 +1,64 @@
+- type: damageModifierSet
+  id: SyntheticDamageSet
+  coefficients:
+    Blunt: 0.9
+    Slash: 0.9
+
+- type: entity
+  parent: AppearanceHuman
+  id: AppearanceSynthetic
+  categories: [ HideSpawnMenu ]
+  name: synthetic appearance
+  components:
+  - type: HumanoidProfile
+    species: Synthetic
+
+- type: entity
+  parent:
+  - AppearanceSynthetic
+  - MobHuman
+  id: MobSynthetic
+  name: Urist McSynth
+  components:
+  - type: Damageable
+    damageModifierSet: SyntheticDamageSet
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      115: Critical
+      215: Dead     
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    damageCap: 0
+    damage:
+      types: {} # Без регена для баланса
+  - type: Bloodstream
+    bloodRefreshAmount: 0 # Отключаем самостоятельное восполнение крови
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: SulfurBlood # Жёлтая кровь (как у вульпакинов)
+        Quantity: 600
+  - type: DamageVisuals
+    damageOverlayGroups:
+      Brute:
+        sprite: Mobs/Effects/brute_damage.rsi
+        color: "#fce803" # Жёлтые следы ранений на теле
+      Burn:
+        sprite: Mobs/Effects/burn_damage.rsi
+  - type: Hunger
+    baseDecayRate: 0.065 # Замедленный голод
+    starvationDamage:
+      types:
+        Cold: 0.25
+        Bloodloss: 0.5
+  - type: JumpAbility
+    action: ActionVulpkaninGravityJump
+    canCollide: true
+    jumpDistance: 3
+    jumpSound:
+      path: /Audio/Weapons/punchmiss.ogg
+      params:
+        pitch: 1.33
+        volume: -5
+        variation: 0.05

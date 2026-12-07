@@ -1,0 +1,15 @@
+- type: species
+  id: Synthetic
+  name: species-name-synthetic
+  roundStart: true
+  prototype: MobSynthetic
+  dollPrototype: AppearanceSynthetic
+  skinColoration: TintedHues
+
+- type: species
+  id: HalfMag
+  name: species-name-halfmag
+  roundStart: true
+  prototype: MobHalfMag
+  dollPrototype: AppearanceHalfMag
+  skinColoration: TintedHues

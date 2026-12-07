@@ -1,0 +1,31 @@
+- type: entity
+  parent: ClothingHandsGlovesCombat
+  id: MadnessClothingHandsGlovesSpetsnaz
+  name: Перчатки спецназа
+  description: Тактические перчатки с пласталиевыми вставками на костяшках.
+  components:
+  - type: Sprite
+    sprite: _MC-NotStation/Clothing/Hands/Gloves/spetsnaz.rsi
+  - type: Clothing
+    sprite: _MC-NotStation/Clothing/Hands/Gloves/spetsnaz.rsi
+  - type: MeleeWeapon
+    attackRate: 1.5
+    damage:
+      types:
+        Blunt: 10
+
+- type: entity
+  parent: ClothingHandsGlovesCombat
+  id: MadnessClothingHandsGlovesKillTeam
+  name: Перчатки KillTeam
+  description: Тактические перчатки с пласталиевыми вставками на костяшках. Перекрашены в зелёный
+  components:
+  - type: Sprite
+    sprite: _MC-NotStation/Clothing/Hands/Gloves/killteam.rsi
+  - type: Clothing
+    sprite: _MC-NotStation/Clothing/Hands/Gloves/killteam.rsi
+  - type: MeleeWeapon
+    attackRate: 1.5
+    damage:
+      types:
+        Blunt: 10

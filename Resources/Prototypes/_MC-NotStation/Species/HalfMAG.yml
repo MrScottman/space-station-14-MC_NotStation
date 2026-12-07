@@ -1,0 +1,50 @@
+- type: entity
+  parent: AppearanceHuman
+  id: AppearanceHalfMag
+  categories: [ HideSpawnMenu ]
+  name: half-mag appearance
+  components:
+  - type: HumanoidProfile
+    species: HalfMag
+
+- type: entity
+  parent:
+  - AppearanceHalfMag
+  - MobHuman
+  id: MobHalfMag
+  name: Urist McMag
+  components:
+  - type: Sprite
+    scale: 1.25, 1.25 # Визуальное увеличение на 25%
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.42 # Увеличенный хитбокс 
+        density: 240 # Больше масса 
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Critical 
+      250: Dead     
+  - type: Stamina
+    critThreshold: 150
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 10
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.25  
+    baseSprintSpeed: 4.05
+  - type: Hunger
+    baseDecayRate: 0.1 # Ускоренный голод
+    starvationDamage:
+      types:
+        Cold: 0.25
+        Bloodloss: 0.5
