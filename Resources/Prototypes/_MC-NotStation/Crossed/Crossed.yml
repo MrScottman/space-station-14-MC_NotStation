@@ -1,0 +1,93 @@
+- type: reagent
+  id: CrossedBlood
+  name: reagent-name-crossed-blood
+  desc: reagent-desc-crossed-blood
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: metallic
+  color: "#7a0000"
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.0
+      effects:
+      - !type:CauseCrossedInfection
+        requiredAmount: 2
+        minTurnSeconds: 60
+        maxTurnSeconds: 150
+
+- type: entity
+  parent: BaseSyringe
+  id: MadnessSyringeCrossedBlood
+  name: шприц
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      injector:
+        maxVol: 15
+        reagents:
+        - ReagentId: CrossedBlood
+          Quantity: 15
+
+- type: entity
+  parent: ClothingEyesBase
+  id: MadnessClothingEyesCrossedRash
+  name: Кровавая сыпь
+  description: Жуткая сыпь в форме креста, проступившая прямо сквозь кожу лица.
+  components:
+  - type: Sprite
+    sprite: _MC-NotStation/Clothing/Glasses/redrash.rsi
+  - type: Clothing
+    sprite: _MC-NotStation/Clothing/Glasses/redrash.rsi
+  - type: Unremoveable
+
+- type: entity
+  parent: BaseAction
+  id: ActionCrossedTurnSelf
+  name: Поддаться безумию
+  description: Мгновенно обратиться в Крестоносца.
+  components:
+  - type: Action
+    icon: Interface/Actions/crossed-turn.png
+  - type: InstantAction
+    event: !type:CrossedTurnSelfActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionCrossedAdrenaline
+  name: Выброс Адреналина
+  description: Впрыскивает 5 ед. эпинефрина в кровь ценой 5 ед. клеточного урона.
+  components:
+  - type: Action
+    useDelay: 300
+    icon: Interface/Actions/adrenaline.png
+  - type: InstantAction
+    event: !type:CrossedAdrenalineActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionCrossedInfectTarget
+  name: Заразить жертву
+  description: Влить заражённую кровь в жертву.
+  components:
+  - type: Action
+    useDelay: 30
+    icon: Interface/Actions/crossed-turn.png
+    checkCanInteract: true
+    range: 1.5
+  - type: TargetAction
+    repeat: false
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - Bloodstream
+    event: !type:CrossedInfectTargetActionEvent
+
+- type: factionIcon
+  id: CrossedFaction
+  priority: 10
+  showTo:
+    components:
+    - Crossed
+    - InitialCrossed
+  icon:
+    sprite: /Textures/_MC-NotStation/Factions/icons/crossed.rsi
+    state: icon

@@ -34,3 +34,31 @@
     steps: 2
     zeroVisible: false
   - type: Appearance
+
+- type: Tag
+  id: MadnessMagazineMG420
+
+- type: entity
+  parent: BaseItem
+  id: MadnessMagazineMG420
+  name: короб MG420
+  description: Тяжёлый ленточный короб на 100 патронов калибра .30 для пулемёта MG420.
+  components:
+  - type: Tag
+    tags:
+      - MadnessMagazineMG420
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+      - CartridgeLightRifle
+    proto: CartridgeLightRifle
+    capacity: 100
+  - type: Item
+    size: Normal
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: _MC-NotStation/Weapons/Ammunition/mg420box.rsi
+    state: base

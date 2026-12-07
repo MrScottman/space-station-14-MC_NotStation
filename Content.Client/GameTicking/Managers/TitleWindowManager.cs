@@ -23,11 +23,8 @@ public sealed partial class TitleWindowManager
 
     private void OnHostnameChange()
     {
-        var defaultWindowTitle = _gameController.GameTitle();
+        var defaultWindowTitle = "MC NotStation 14";
 
-        // When the client starts connecting, it will be using either the default hostname, or whatever hostname
-        // is set in its config file (aka the last server they connected to) until it receives the latest cvars.
-        // If they are not connected then we will not show anything other than the usual window title.
         if (_client.RunLevel != ClientRunLevel.InGame)
         {
             _clyde.SetWindowTitle(defaultWindowTitle);

@@ -19,3 +19,30 @@
     sprite: _MC-NotStation/Clothing/Suits/engy.rsi
   - type: Clothing
     sprite: _MC-NotStation/Clothing/Suits/engy.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: Madnessjumpsuitspetsnaz
+  name: Полицейская форма
+  description: Грубая, но крепкая форма для служителей порядка
+  components:
+  - type: Sprite
+    sprite: _MC-NotStation/Clothing/Suits/spetsnaz.rsi
+  - type: Clothing
+    sprite: _MC-NotStation/Clothing/Suits/spetsnaz.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: MadnessjumpsuitKillteam
+  name: Поддоспешник KillTeam
+  description: Форма из плотной ткани с встроенным поддоспешным экзоскелетом, для удержания всего груза, что вам приходится нести
+  components:
+  - type: Sprite
+    sprite: _MC-NotStation/Clothing/Suits/killteam.rsi
+  - type: Clothing
+    sprite: _MC-NotStation/Clothing/Suits/killteam.rsi
+    equipDelay: 20
+    unequipDelay: 20
+  - type: ClothingSpeedModifier
+    walkModifier: 1.25
+    sprintModifier: 1.25

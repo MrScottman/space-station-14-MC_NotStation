@@ -19,3 +19,53 @@
         Heat: 0.9
   - type: ExplosionResistance
     damageCoefficient: 0.90
+
+- type: entity
+  parent: ClothingOuterArmorBase
+  id: MadnessOuterClothingSpetsnazVest
+  name: Бронежилет спецназа
+  description: Крепкий бронежилет специальных сил для различных боевых заданий
+  components:
+  - type: Sprite
+    sprite: _MC-NotStation/Clothing/OuterClothing/SpetsnazVest.rsi
+  - type: Clothing
+    sprite: _MC-NotStation/Clothing/OuterClothing/SpetsnazVest.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.5
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.75
+  - type: StaminaResistance
+    damageCoefficient: 0.70
+  - type: ClothingSpeedModifier
+    walkModifier: 1
+    sprintModifier: 0.9
+
+- type: entity
+  parent: ClothingOuterArmorBase
+  id: MadnessOuterClothingKillTeamVest
+  name: Сверхтяжёлый бронежилет KillTeam
+  description: Нагромождение бронеплит с засекреченным составом на композитной основе. Если вы это читаете - вы либо убиваете, либо уже умерли.
+  components:
+  - type: Sprite
+    sprite: _MC-NotStation/Clothing/OuterClothing/KillTeamVest.rsi
+  - type: Clothing
+    sprite: _MC-NotStation/Clothing/OuterClothing/KillTeamVest.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.1
+        Slash: 0.1
+        Piercing: 0.1
+        Heat: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.5
+  - type: StaminaResistance
+    damageCoefficient: 0.30
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9

@@ -1,0 +1,26 @@
+- type: entity
+  parent: BaseSword
+  id: MadnessWeaponMeleeBayonetSwordKillTeam
+  name: штык-меч KillTeam
+  description: Тяжёлый тактический тесак с кровостоком и гардой для ближнего боя.
+  components:
+  - type: Sprite
+    sprite: _MC-NotStation/Weapons/Melee/bayonetsword.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _MC-NotStation/Weapons/Melee/bayonetsword.rsi
+  - type: Clothing
+    sprite: _MC-NotStation/Weapons/Melee/bayonetsword.rsi
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    attackRate: 1.25
+    damage:
+      types:
+        Slash: 18
+        Structural: 10
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: DisarmMalus
+    malus: 0.25

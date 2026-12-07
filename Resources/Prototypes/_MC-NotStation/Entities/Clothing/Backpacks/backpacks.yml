@@ -1,0 +1,21 @@
+- type: entity
+  parent: ClothingBackpack
+  id: MadnessClothingBackpackSpetsnaz
+  name: Вещмешок спецназа
+  description: Место для хранения орудий спасения
+  components:
+  - type: Sprite
+    sprite: _MC-NotStation/Clothing/Back/Backpacks/spetsnaz.rsi
+
+- type: entity
+  parent: ClothingBackpack
+  id: MadnessClothingBackpackKillTeam
+  name: Вещмешок KillTeam
+  description: Расширенное место для хранения орудий уничтожения
+  components:
+  - type: Sprite
+    sprite: _MC-NotStation/Clothing/Back/Backpacks/killteam.rsi
+  - type: Storage
+    maxItemSize: Huge
+    grid:
+    - 0,0,8,4

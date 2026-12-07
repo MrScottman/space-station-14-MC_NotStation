@@ -9,3 +9,38 @@
   - type: Clothing
     sprite: _MC-NotStation/Clothing/Shoes/Classic.rsi
   - type: Matchbox
+
+- type: entity
+  parent: ClothingShoesMilitaryBase
+  id: MadnessShoesWarboots
+  name: Военные берцы
+  description: Ботинки со стальным носком для различных целей.
+  components:
+  - type: Sprite
+    sprite: _MC-NotStation/Clothing/Shoes/warboots.rsi
+  - type: Clothing
+    sprite: _MC-NotStation/Clothing/Shoes/warboots.rsi
+  - type: Matchbox
+  - type: ClothingSlowOnDamageModifier
+    modifier: 0.5
+  - type: FootstepModifier # Corvax-Sounds
+    footstepSoundCollection:
+      collection: FootstepBoots
+
+- type: entity
+  parent: ClothingShoesMilitaryBase
+  id: MadnessShoesWarbootsKillTeam
+  name: Берцы KillTeam
+  description: Берцы с дополнительным бронированием и шипами для удержания на земле
+  components:
+  - type: Sprite
+    sprite: _MC-NotStation/Clothing/Shoes/killteam.rsi
+  - type: Clothing
+    sprite: _MC-NotStation/Clothing/Shoes/killteam.rsi
+  - type: NoSlip
+  - type: Matchbox
+  - type: ClothingSlowOnDamageModifier
+    modifier: 0.5
+  - type: FootstepModifier # Corvax-Sounds
+    footstepSoundCollection:
+      collection: FootstepBoots

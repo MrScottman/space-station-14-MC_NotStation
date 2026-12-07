@@ -1,0 +1,58 @@
+- type: localizedDataset
+  id: MadnessNamesMVDLast
+  values:
+    prefix: names-mvd-last-
+    count: 15
+
+- type: entity
+  parent: MobHuman
+  id: MadnessMobHumanSpetsnaz
+  name: Боец Спецназа МВД
+  components:
+  - type: Loadout
+    prototypes: [ MadnessSpetsnazGear ]
+  - type: RandomMetadata
+    nameSegments:
+    - NamesMilitaryFirst
+    - MadnessNamesMVDLast
+    nameFormat: name-format-standard
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasen
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: Боец Спецназа МВД
+    description: Вы бойцы экстренного реагирования МВД, прибывшие для ликвидации угрозы.
+    rules: Подчиняйтесь приказам командования и защищайте выживших гражданских.
+  - type: GhostTakeoverAvailable
+
+- type: localizedDataset
+  id: MadnessNamesKillTeam
+  values:
+    prefix: names-killteam-
+    count: 20
+
+- type: entity
+  parent: MobHuman
+  id: MadnessMobHumanKillTeam
+  name: Оперативник KillTeam
+  components:
+  - type: CrossedImmune # Иммунитет к вирусу Крестоносцев
+  - type: Loadout
+    prototypes: [ MadnessKillTeamGear ]
+  - type: RandomMetadata
+    nameSegments:
+    - MadnessNamesKillTeam
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasen
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: Оперативник KillTeam
+    description: Вы элитный карательный отряд. Ваша задача — неукоснительно исполнять получаемые приказы
+    rules: Вы — лучшие из лучших, следуйте приказам
+  - type: GhostTakeoverAvailable

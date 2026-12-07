@@ -1,0 +1,63 @@
+- type: entity
+  parent: BaseWeaponLightMachineGun
+  id: MadnessWeaponLMGMG420
+  name: MG420
+  description: Пулемёт MG42 или же циркулярка некого мистера Г. Модифицирована новейшими технологиями, тем самым превзойдя своего исторического предшественника во всех характеристиках и переделана под .30 калибр.
+  components:
+  - type: Sprite
+    sprite: _MC-NotStation/Weapons/Guns/LMGs/mg420.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: Clothing
+    sprite: _MC-NotStation/Weapons/Guns/LMGs/mg420.rsi
+    slots: [Back, suitstorage]
+  - type: HeldSpeedModifier
+    walkModifier: 0.8
+    sprintModifier: 0.8
+  - type: Gun
+    fireRate: 11
+    selectedMode: FullAuto
+    availableModes:
+      - FullAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/lmg.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/lmg_empty.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MadnessMagazineMG420
+        insertSound: /Audio/Weapons/Guns/MagIn/lmg_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/lmg_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - MadnessMagazineMG420
+      gun_chamber:
+        name: Chamber
+        startingItem: CartridgeLightRifle
+        priority: 1
+        whitelist:
+          tags:
+            - CartridgeLightRifle
+  - type: MeleeWeapon
+    wideAnimationRotation: 90
+    damage:
+      types:
+        Blunt: 15
+    angle: 0
+    animation: WeaponArcThrust
+    soundHit:
+      collection: MetalThud
+  - type: MeleeRequiresWield
+  - type: AltFireMelee
+    attackType: Heavy

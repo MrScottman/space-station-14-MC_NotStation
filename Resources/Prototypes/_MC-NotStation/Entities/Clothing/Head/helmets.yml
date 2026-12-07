@@ -1,0 +1,47 @@
+- type: entity
+  parent: ClothingHeadHelmetBase
+  id: MadnessClothingHeadHelmetSpetsnaz
+  name: Шлем Спецназа
+  description: Усиленный шлем предназначенный как для подавления беспорядков, так и для боевых действий
+  components:
+  - type: Sprite
+    sprite: _MC-NotStation/Clothing/Head/spetsnazhelmet.rsi
+  - type: Clothing
+    sprite: _MC-NotStation/Clothing/Head/spetsnazhelmet.rsi
+  - type: Armor 
+    modifiers:
+      coefficients:
+        Blunt: 0.80
+        Slash: 0.80
+        Piercing: 0.85
+        Heat: 0.80
+        Caustic: 0.8
+  - type: ExplosionResistance
+    damageCoefficient: 0.85
+  - type: HideLayerClothing
+    layers:
+      Hair: HEAD
+
+- type: entity
+  parent: ClothingHeadHelmetBase
+  id: MadnessClothingHeadHelmetKillTeam
+  name: Шлем KillTeam
+  description: Крайне крепкий шлем, объединённый с баллистической маской
+  components:
+  - type: Sprite
+    sprite: _MC-NotStation/Clothing/Head/killteamhelmet.rsi
+  - type: Clothing
+    sprite: _MC-NotStation/Clothing/Head/killteamhelmet.rsi
+  - type: Armor 
+    modifiers:
+      coefficients:
+        Blunt: 0.70
+        Slash: 0.70
+        Piercing: 0.8
+        Heat: 0.70
+        Caustic: 0.7
+  - type: ExplosionResistance
+    damageCoefficient: 0.75
+  - type: HideLayerClothing
+    layers:
+      Hair: HEAD
